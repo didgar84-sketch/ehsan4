@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 255 255 255;
+  --fg: 15 23 42; /* slate-900 */
+  --muted: 100 116 139; /* slate-500 */
+  --card: 255 255 255;
+  --ring: 56 189 248; /* sky-400 */
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  color: rgb(var(--fg));
+  background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(125, 211, 252, .45), transparent 60%),
+    radial-gradient(900px 500px at 85% 20%, rgba(167, 139, 250, .40), transparent 55%),
+    radial-gradient(900px 600px at 70% 90%, rgba(253, 164, 175, .35), transparent 60%),
+    linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(255,255,255,1) 40%, rgba(248,250,252,1) 100%);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(56, 189, 248, .35);
+}
+
+/* Nice scrollbar (works in most browsers) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15,23,42,.35) transparent;
+}
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb {
+  background: rgba(15,23,42,.25);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track { background: transparent; }
+
+.glass {
+  background: rgba(255, 255, 255, .62);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 23, 42, .08);
+}
+
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: -200%;
+  background: linear-gradient(120deg,
+    transparent 35%,
+    rgba(255,255,255,.65) 45%,
+    transparent 55%);
+  transform: rotate(10deg);
+  animation: shine 7s linear infinite;
+}
+@keyframes shine {
+  0% { transform: translateX(-30%) rotate(10deg); }
+  100% { transform: translateX(30%) rotate(10deg); }
+}
